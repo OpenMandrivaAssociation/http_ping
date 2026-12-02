@@ -8,6 +8,8 @@ URL:		https://www.acme.com/software/http_ping/
 Source0:	http://www.acme.com/software/http_ping/%{name}_29jun2005.tar.gz
 BuildRequires:	make
 BuildRequires:	pkgconfig(openssl)
+# glibc iconv has ISO-8859-1 only when this package is installed.
+BuildRequires:	locales-extra-charsets
 BuildRequires:	pkgconfig(zlib)
 BuildRequires:	pkgconfig
 
