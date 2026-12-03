@@ -24,9 +24,11 @@ f=http_ping.1 ; iconv -f iso-8859-1 -t utf-8 $f > $f.utf8 ; mv $f.utf8 $f
 %build
 %serverbuild
 
-%make \
-    CFLAGS="$CFLAGS -DUSE_SSL $(pkg-config openssl --cflags)" \
-    LDFLAGS="$(pkg-config openssl --libs)"
+# The makefile's own CFLAGS are just -O, and this override used to drop
+# the debug flags, so find-debuginfo produced an empty debugsource list.
+%make_build \
+    CFLAGS="%{optflags} -DUSE_SSL $(pkg-config openssl --cflags)" \
+    LDFLAGS="%{build_ldflags} $(pkg-config openssl --libs)"
 
 %install
 
